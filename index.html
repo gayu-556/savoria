@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Savoria - Premium Indian Fusion Restaurant | Chennai</title>
+    <meta name="description" content="Experience authentic Indian fusion cuisine at Savoria, Chennai. Book tables online, view menu, meet our chefs. ₹350-₹650 for premium dining.">
+    <meta property="og:title" content="Savoria - Gourmet Indian Restaurant">
+    <meta property="og:description" content="Premium Indian Fusion in Chennai. Best ratings, authentic chefs, online booking.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <script src="https://unpkg.com/particles.js@2.0.0/particles.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        h1,h2,h3 { font-family: 'Playfair Display', serif; }
+        .parallax { background-attachment: fixed; }
+        .flip-card { perspective: 1000px; }
+        .flip-card-inner { transition: transform 0.6s; transform-style: preserve-3d; }
+        .flip-card.flipped .flip-card-inner { transform: rotateY(180deg); }
+        .flip-card-front, .flip-card-back { backface-visibility: hidden; }
+        .flip-card-back { transform: rotateY(180deg); }
+        .star { color: #fbbf24; }
+        .mobile-menu { transform: translateX(-100%); transition: transform 0.3s; }
+        .mobile-menu.active { transform: translateX(0); }
+        .share-btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; background: rgba(251, 191, 36, 0.1); border: 1px solid #fbbf24; border-radius: 0.5rem; color: #fbbf24; cursor: pointer; transition: all 0.3s; }
+        .share-btn:hover { background: rgba(251, 191, 36, 0.2); transform: scale(1.05); }
+        .card-shimmer { animation: shimmer 2s infinite; }
+        @keyframes shimmer { 0%, 100% { opacity: 1; } 50% { opacity: 0.7; } }
+        @keyframes slideInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        .slide-in { animation: slideInUp 0.6s ease-out; }
+        .scroll-smooth { scroll-behavior: smooth; }
+        @media (max-width: 768px) { .parallax { background-attachment: scroll; } }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 text-white overflow-x-hidden scroll-smooth">
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="mobile-menu fixed left-0 top-20 w-full bg-black/95 h-screen z-40 md:hidden">
+        <div class="p-6 space-y-4">
+            <a href="#home" onclick="toggleMobileMenu()" class="block py-3 px-4 hover:text-amber-400">Home</a>
+            <a href="#menu" onclick="toggleMobileMenu()" class="block py-3 px-4 hover:text-amber-400">Menu</a>
+            <a href="#chefs" onclick="toggleMobileMenu()" class="block py-3 px-4 hover:text-amber-400">Meet Chefs</a>
+            <a href="#about" onclick="toggleMobileMenu()" class="block py-3 px-4 hover:text-amber-400">About</a>
+            <a href="#history" onclick="toggleMobileMenu()" class="block py-3 px-4 hover:text-amber-400">History</a>
+            <a href="#location" onclick="toggleMobileMenu()" class="block py-3 px-4 hover:text-amber-400">Location</a>
+            <a href="#contact" onclick="toggleMobileMenu()" class="block py-3 px-4 hover:text-amber-400">Contact</a>
+            <a href="#booking" onclick="toggleMobileMenu()" class="block bg-amber-500 px-6 py-3 rounded-full text-center font-bold hover:bg-amber-400 transition">Book Now</a>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-black/85 backdrop-blur-md z-50 px-4 md:px-6 py-4 border-b border-amber-500/20">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <span class="text-2xl">🍜</span>
+                <h1 class="text-2xl font-bold text-amber-400">Savoria</h1>
+            </div>
+            <ul class="hidden lg:flex space-x-6 text-sm">
+                <li><a href="#home" class="hover:text-amber-400 transition">Home</a></li>
+                <li><a href="#menu" class="hover:text-amber-400 transition">Menu</a></li>
+                <li><a href="#chefs" class="hover:text-amber-400 transition">Chefs</a></li>
+                <li><a href="#about" class="hover:text-amber-400 transition">About</a></li>
+                <li><a href="#history" class="hover:text-amber-400 transition">History</a></li>
+                <li><a href="#location" class="hover:text-amber-400 transition">Location</a></li>
+                <li><a href="#contact" class="hover:text-amber-400 transition">Contact</a></li>
+            </ul>
+            <div class="flex items-center gap-4">
+                <a href="#booking" class="bg-amber-500 px-6 py-2 rounded-full hover:bg-amber-400 transition font-medium text-sm">Book Now</a>
+                <button onclick="toggleMobileMenu()" class="lg:hidden text-xl">☰</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen bg-cover bg-center parallax flex items-center justify-center pt-20" style="background-image: url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');">
+        <div class="absolute inset-0 bg-gradient-to-b from-black/30 via-black/50 to-black/70"></div>
+        <div class="relative text-center max-w-4xl mx-auto px-6 z-10">
+            <div class="mb-6 slide-in">
+                <span class="bg-amber-500/20 border border-amber-400 text-amber-400 px-4 py-2 rounded-full text-sm font-medium inline-block">⭐ Chennai's Premium Indian Dining</span>
+            </div>
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 bg-gradient-to-r from-amber-400 via-yellow-300 to-orange-400 bg-clip-text text-transparent">Savor the Fusion</h1>
+            <p class="text-lg md:text-2xl mb-12 text-gray-100">Authentic Indian flavors meets global techniques. Experience culinary excellence with our award-winning chefs.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#menu" class="bg-amber-500 px-8 md:px-12 py-4 rounded-full text-lg font-bold hover:bg-amber-400 transition transform hover:scale-105">Explore Menu</a>
+                <a href="#booking" class="border-2 border-amber-400 px-8 md:px-12 py-4 rounded-full text-lg font-bold hover:bg-amber-400 hover:text-black transition transform hover:scale-105">Reserve Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-20 px-4 md:px-6 max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl md:text-5xl font-bold mb-4">🍽️ Exquisite Menu</h2>
+            <p class="text-gray-300 text-lg">Authentic Indian dishes with premium ingredients & affordable prices in Indian Rupees</p>
+        </div>
+        
+        <!-- Category Tabs -->
+        <div class="flex flex-wrap gap-3 mb-12 justify-center">
+            <button class="tab-btn bg-amber-500 px-6 py-3 rounded-full font-medium active-tab transition category-btn" data-category="appetizers">Appetizers</button>
+            <button class="tab-btn px-6 py-3 rounded-full font-medium hover:text-amber-400 transition category-btn" data-category="mains">Mains</button>
+            <button class="tab-btn px-6 py-3 rounded-full font-medium hover:text-amber-400 transition category-btn" data-category="breads">Breads</button>
+            <button class="tab-btn px-6 py-3 rounded-full font-medium hover:text-amber-400 transition category-btn" data-category="desserts">Desserts</button>
+            <button class="tab-btn px-6 py-3 rounded-full font-medium hover:text-amber-400 transition category-btn" data-category="drinks">Drinks</button>
+        </div>
+
+        <!-- Menu Items Grid -->
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- APPETIZERS (6 items) -->
+            <div class="flip-card menu-item appetizers group cursor-pointer h-96 bg-gradient-to-br from-slate-800 to-slate-700 rounded-3xl overflow-hidden shadow-2xl hover:shadow-amber-500/50 transition-all">
+                <div class="flip-card-inner h-full">
+                    <div class="flip-card-front h-full p-6 flex flex-col justify-between">
+                        <img src="https://images.unsplash.com/photo-1585518419759-a7a3dd7b4e0a?w=400&h=250&fit=crop" alt="Paneer Tikka" class="w-full h-40 object-cover rounded-2xl mb-3">
+                        <div>
+                            <h3 class="text-xl font-bold mb-2">Paneer Tikka</h3>
+                            <div class="flex justify-between items-center"><span class="text-amber-400 font-bold text-lg">₹380</span><span class="bg-green-500/30 px-2 py-1 rounded text-xs">Veg</span></div>
+                        </div>
+                    </div>
+                    <div class="flip-card-back h-full p-6 bg-gradient-to-t from-amber-900/50 to-transparent flex flex-col justify-between">
+                        <div>
+                            <p class="text-sm mb-4">Cottage cheese cubes marinated in yogurt, ginger, garlic & spices, grilled in clay oven.</p>
+                            <div class="flex gap-2 flex-wrap mb-4"><span class="text-xs bg-amber-500/30 px-2 py-1 rounded">Veg</span><span class="text-xs bg-orange-500/30 px-2 py-1 rounded">Gluten Free</span></div>
+                        </div>
+                        <button class="share-btn w-full justify-center" onclick="shareMenuItem('Paneer Tikka - ₹380')"><i class="fas fa-share-alt"></i> Share</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card menu-item appetizers group cursor-pointer h-96 bg-gradient-to-br from-slate-800 to-slate-700 rounded-3xl overflow-hidden shadow-2xl hover:shadow-amber-500/50 transition-all">
+                <div class="flip-card-inner h-full">
+                    <div class="flip-card-front h-full p-6 flex flex-col justify-between">
+                        <img src="https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=400&h=250&fit=crop" alt="Tandoori Chicken" class="w-full h-40 object-cover rounded-2xl mb-3">
+                        <div>
+                            <h3 class="text-xl font-bold mb-2">Tandoori Chicken</h3>
+                            <div class="flex justify-between items-center"><span class="text-amber-400 font-bold text-lg">₹450</span><span class="bg-red-500/30 px-2 py-1 rounded text-xs">Non-Veg</span></div>
+                        </div>
+                    </div>
+                    <div class="flip-card-back h-full p-6 bg-gradient-to-t from-amber-900/50 to-transparent flex flex-col justify-between">
+                        <div>
+                            <p class="text-sm mb-4">Succulent chicken marinated in yogurt & aromatic spices, roasted in tandoor with lemon & onion.</p>
+                            <div class="flex gap-2 flex-wrap mb-4"><span class="text-xs bg-orange-500/30 px-2 py-1 rounded">Non-Veg</span><span class="text-xs bg-blue-500/30 px-2 py-1 rounded">High Protein</span></div>
+                        </div>
+                        <button class="share-btn w-full justify-center" onclick="shareMenuItem('Tandoori Chicken - ₹450')"><i class="fas fa-share-alt"></i> Share</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card menu-item appetizers group cursor-pointer h-96 bg-gradient-to-br from-slate-800 to-slate-700 rounded-3xl overflow-hidden shadow-2xl hover:shadow-amber-500/50 transition-all">
+                <div class="flip-card-inner h-full">
+                    <div class="flip-card-front h-full p-6 flex flex-col justify-between">
+                        <img src="https://images.unsplash.com/photo-1599599810694-b5ac4dd64b61?w=400&h=250&fit=crop" alt="Samosa" class="w-full h-40 object-cover rounded-2xl mb-3">
+                        <div>
+                            <h3 class="text-xl font-bold mb-2">Samosa (2 Pcs)</h3>
+                            <div class="flex justify-between items-center"><span class="text-amber-400 font-bold text-lg">₹150</span><span class="bg-green-500/30 px-2 py-1 rounded text-xs">Veg</span></div>
+                        </div>
+                    </div>
+                    <div class="flip-card-back h-full p-6 bg-gradient-to-t from-amber-900/50 to-transparent flex flex-col justify-between">
+                        <div>
+                            <p class="text-sm mb-4">Golden-fried pastries with spiced potato, peas. Served with tamarind & green chutney.</p>
+                            <div class="flex gap-2 flex-wrap mb-4"><span class="text-xs bg-amber-500/30 px-2 py-1 rounded">Veg</span><span class="text-xs bg-purple-500/30 px-2 py-1 rounded">Crispy</span></div>
+                        </div>
+                        <button class="share-btn w-full justify-center" onclick="shareMenuItem('Samosa - ₹150')"><i class="fas fa-share-alt"></i> Share</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card menu-item appetizers group cursor-pointer h-96 bg-gradient-to-br from-slate-800 to-slate-700 rounded-3xl overflow-hidden shadow-2xl hover:shadow-amber-500/50 transition-all">
+                <div class="flip-card-inner h-full">
+                    <div class="flip-card-front h-full p-6 flex flex-col justify-between">
+                        <img src="https://images.unsplash.com/photo-1586190203696-51208be42487?w=400&h=250&fit=crop" alt="Spring Rolls" class="w-full h-40 object-cover rounded-2xl mb-3">
+                        <div>
+                            <h3 class="text-xl font-bold mb-2">Spring Rolls (4 Pcs)</h3>
+                            <div class="flex justify-between items-center"><span class="text-amber-400 font-bold text-lg">₹180</span><span class="bg-green-500/30 px-2 py-1 rounded text-xs">Veg</span></div>
+                        </div>
+                    </div>
+                    <div class="flip-card-back h-full p-6 bg-gradient-to-t from-amber-900/50 to-transparent flex flex-col justify-between">
+                        <div>
+                            <p class="text-sm mb-4">Crispy rice paper rolls with cabbage, carrots, coriander & spices. Asian fusion starter.</p>
+                            <div class="flex gap-2 flex-wrap mb-4"><span class="text-xs bg-amber-500/30 px-2 py-1 rounded">Veg</span><span class="text-xs bg-green-500/30 px-2 py-1 rounded">Fusion</span></div>
+                        </div>
+                        <button class="share-btn w-full justify-center" onclick="shareMenuItem('Spring Rolls - ₹180')"><i class="fas fa-share-alt"></i> Share</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card menu-item appetizers group cursor-pointer h-96 bg-gradient-to-br from-slate-800 to-slate-700 rounded-3xl overflow-hidden shadow-2xl hover:shadow-amber-500/50 transition-all">
+                <div class="flip-card-inner h-full">
+                    <div class="flip-card-front h-full p-6 flex flex-col justify-between">
+                        <img src="https://images.unsplash.com/photo-1599810694-b5ac4dd64b61?w=400&h=250&fit=crop" alt="Pakora" class="w-full h-40 object-cover rounded-2xl mb-3">
+                        <div>
+                            <h3 class="text-xl font-bold mb-2">Vegetable Pakora</h3>
+                            <div class="flex justify-between items-center"><span class="text-amber-400 font-bold text-lg">₹200</span><span class="bg-green-500/30 px-2 py-1 rounded text-xs">Veg</span></div>
+                        </div>
+                    </div>
+                    <div class="flip-card-back h-full p-6 bg-gradient-to-t from-amber-900/50 to-transparent flex flex-col justify-between">
+                        <div>
+                            <p class="text-sm mb-4">Mixed vegetables in spiced gram flour batter, deep fried. With mint & tamarind chutneys.</p>
+                            <div class="flex gap-2 flex-wrap mb-4"><span class="text-xs bg-amber-500/30 px-2 py-1 rounded">Veg</span><span class="text-xs bg-yellow-500/30 px-2 py-1 rounded">Traditional</span></div>
+                        </div>
+                        <button class="share-btn w-full justify-center" onclick="shareMenuItem('Vegetable Pakora - ₹200')"><i class="fas fa-share-alt"></i> Share</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card menu-item appetizers group cursor-pointer h-96 bg-gradient-to-br from-slate-800 to-slate-700 rounded-3xl overflow-hidden shadow-2xl hover:shadow-amber-500/50 transition-all">
+                <div class="flip-card-inner h-full">
+                    <div class="flip-card-front h-full p-6 flex flex-col justify-between">
+                        <img src="https://images.unsplash.com/photo-1610007591857-87570ec7d29f?w=400&h=250&fit=crop" alt="Chicken 65" class="w-full h-40 object-cover rounded-2xl mb-3">
+                        <div>
+                            <h3 class="text-xl font-bold mb-2">Chicken 65</h3>
+                            <div class="flex justify-between items-center"><span class="text-amber-400 font-bold text-lg">₹420</span><span class="bg-red-500/30 px-2 py-1 rounded text-xs">Non-Veg</span></div>
+                        </div>
+                    </div>
+                    <div class="flip-card-back h-full p-6 bg-gradient-to-t from-amber-900/50 to-transparent flex flex-col justify-between">
+                        <div>
+                            <p class="text-sm mb-4">Spicy fried chicken with curry leaves, green chilies & aromatic spices. Tangy South Indian starter.</p>
+                            <div class="flex gap-2 flex-wrap mb-4"><span class="text-xs bg-orange-500/30 px-2 py-1 rounded">Non-Veg</span><span class="text-xs bg-red-500/30 px-2 py-1 rounded">Spicy</span></div>
+                        </div>
+                        <button class="share-btn w-full justify-center" onclick="shareMenuItem('Chicken 65 - ₹420')"><i class="fas fa-share-alt"></i> Share</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MAINS (6 items) -->
+            <div class="flip-card menu-item mains group cursor-pointer h-96 bg-gradient-to-br from-slate-800 to-slate-700 rounded-3xl overflow-hidden shadow-2xl hover:shadow-amber-500/50 transition-all hidden">
+                <div class="flip-card-inner h-full">
+                    <div class="flip-card-front h-full p-6 flex flex-col justify-between">
+                        <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=400&h=250&fit=crop" alt="Butter Chicken" class="w-full h-40 object-cover rounded-2xl mb-3">
+                        <div>
+                            <h3 class="text-xl font-bold mb-2">Butter Chicken</h3>
+                            <div class="flex justify-between items-center"><span class="text-amber-400 font-bold text-lg">₹520</span><span class="bg-red-500/30 px-2 py-1 rounded text-xs">Non-Veg</span></div>
+                        </div>
+                    </div>
+                    <div class="flip-card-back h-full p-6 bg-gradient-to-t from-amber-900/50 to-transparent flex flex-col justify-between">
+                        <div>
+                            <p class="text-sm mb-4">Tender chicken in creamy tomato-butter gravy with fenugreek leaves. Served with rice or naan.</p>
+                            <div class="flex gap-2 flex-wrap mb-4"><span class="text-xs bg-orange-500/30 px-2 py-1 rounded">Non-Veg</span><span class="text-xs bg-yellow-500/30 px-2 py-1 rounded">Chef Special</span></div>
+                        </div>
+                        <button class="share-btn w-full justify-center" onclick="shareMenuItem('Butter Chicken - ₹520')"><i class="fas fa-share-alt"></i> Share</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card menu-item mains group cursor-pointer h-96 bg-gradient-to-br from-slate-800 to-slate-700 rounded-3xl overflow-hidden shadow-2xl hover:shadow-amber-500/50 transition-all hidden">
+                <div class="flip-card-inner h-full">
+                    <div class="flip-card-front h-full p-6 flex flex-col justify-between">
+                        <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&h=250&fit=crop" alt="Palak Paneer" class="w-full h-40 object-cover rounded-2xl mb-3">
+                        <div>
+                            <h3 class="text-xl font-bold mb-2">Palak Paneer</h3>
+                            <div class="flex justify-between items-center"><span class="text-amber-400 font-bold text-lg">₹420</span><span class="bg-green-500/30 px-2 py-1 rounded text-xs">Veg</span></div>
+                        </div>
+                    </div>
+                    <div class="flip-card-back h-full p-6 bg-gradient-to-t from-amber-900/50 to-transparent flex flex-col justify-between">
+                        <div>
+                            <p class="text-sm mb-4">Fresh spinach puree with cottage cheese cubes, ginger & garlic. Nutritious North Indian comfort food.</p>
+                            <div class="flex gap-2 flex-wrap mb-4"><span class="text-xs bg-amber-500/30 px-2 py-1 rounded">Veg</span><span class="text-xs bg-green-500/30 px-2 py-1 rounded">Healthy</span></div>
+                        </div>
+                        <button class="share-btn w-full justify-center" onclick="shareMenuItem('Palak Paneer - ₹420')"><i class="fas fa-share-alt"></i> Share</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card menu-item mains group cursor-pointer h-96 bg-gradient-to-br from-slate-800 to-slate-700 rounded-3xl overflow-hidden shadow-2xl hover:shadow-amber-500/50 transition-all hidden">
+                <div class="flip-card-inner h-full">
+                    <div class="flip-card-front h-full p-6 flex flex-col justify-between">
+                        <img src="https://images.unsplash.com/photo-1565557623262-b51c2e991199?w=400&h=250&fit=crop" alt="Lamb Rogan Josh" class="w-full h-40 object-cover rounded-2xl mb-3">
+                        <div>
+                            <h3 class="text-xl font-bold mb-2">Lamb Rogan Josh</h3>
+                            <div class="flex justify-between items-center"><span class="text-amber-400 font-bold text-lg">₹650</span><span class="bg-red-500/30 px-2 py-1 rounded text-xs">Non-Veg</span></div>
+                        </div>
+                    </div>
+                    <div class="flip-card-back h-full p-6 bg-gradient-to-t from-amber-900/50 to-transparent flex flex-col justify-between">
+                        <div>
+                            <p class="text-sm mb-4">Succulent lamb in tomato-based curry with Kashmiri spices, yogurt & ginger. Slow-cooked to perfection.</p>
+                            <div class="flex gap-2 flex-wrap mb-4"><span class="text-xs bg-orange-500/30 px-2 py-1 rounded">Non-Veg</span><span class="text-xs bg-purple-500/30 px-2 py-1 rounded">Premium</span></div>
+                        </div>
+                        <button class="share-btn w-full justify-center" onclick="shareMenuItem('Lamb Rogan Josh - ₹650')"><i class="fas fa-share-alt"></i> Share</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card menu-item mains group cursor-pointer h-96 bg-gradient-to-br from-slate-800 to-slate-700 rounded-3xl overflow-hidden shadow-2xl hover:shadow-amber-500/50 transition-all hidden">
+                <div class="flip-card-inner h-full">
+                    <div class="flip-card-front h-full p-6 flex flex-col justify-between">
+                        <img src="https://images.unsplash.com/photo-1624200972529-a0fb9e37eb0d?w=400&h=250&fit=crop" alt="Chicken Tikka Masala" class="w-full h-40 object-cover rounded-2xl mb-3">
+                        <div>
+                            <h3 class="text-xl font-bold mb-2">Chicken Tikka Masala</h3>
+                            <div class="flex justify-between items-center"><span class="text-amber-400 font-bold text-lg">₹550</span><span class="bg-red-500/30 px-2 py-1 rounded text-xs">Non-Veg</span></div>
+                        </div>
+                    </div>
+                    <div class="flip-card-back h-full p-6 bg-gradient-to-t from-amber-900/50 to-transparent flex flex-col justify-between">
+                        <div>
+                            <p class="text-sm mb-4">Tandoori chicken in silky tomato-cream sauce. A beloved Indian-British classic, creamy & tangy.</p>
+                            <div class="flex gap-2 flex-wrap mb-4"><span class="text-xs bg-orange-500/30 px-2 py-1 rounded">Non-Veg</span><span class="text-xs bg-blue-500/30 px-2 py-1 rounded">Creamy</span></div>
+                        </div>
+                        <button class="share-btn w-full justify-center" onclick="shareMenuItem('Chicken Tikka Masala - ₹550')"><i class="fas fa-share-alt"></i> Share</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card menu-item mains group cursor-pointer h-96 bg-gradient-to-br from-slate-800 to-slate-700 rounded-3xl overflow-hidden shadow-2xl hover:shadow-amber-500/50 transition-all hidden">
+                <div class="flip-card-inner h-full">
+                    <div class="flip-card-front h-full p-6 flex flex-col justify-between">
+                        <img src="https://images.unsplash.com/photo-1585238341710-4b4e6ceea68b?w=400&h=250&fit=crop" alt="Chole Bhature" class="w-full h-40 object-cover rounded-2xl mb-3">
+                        <div>
+                            <h3 class="text-xl font-bold mb-2">Chole Bhature</h3>
+                            <div class="flex justify-between items-center"><span class="text-amber-400 font-bold text-lg">₹380</span><span class="bg-green-500/30 px-2 py-1 rounded text-xs">Veg</span></div>
+                        </div>
+                    </div>
+                    <div class="flip-card-back h-full p-6 bg-gradient-to-t from-amber-900/50 to-transparent flex flex-col justify-between">
+                        <div>
+                            <p class="text-sm mb-4">Fluffy fried bread with spiced chickpea curry, onions & pickles. Hearty North Indian favorite.</p>
+                            <div class="flex gap-2 flex-wrap mb-4"><span class="text-xs bg-amber-500/30 px-2 py-1 rounded">Veg</span><span class="text-xs bg-yellow-500/30 px-2 py-1 rounded">Traditional</span></div>
+                        </div>
+                        <button class="share-btn w-full justify-center" onclick="shareMenuItem('Chole Bhature - ₹380')"><i class="fas fa-share-alt"></i> Share</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card menu-item mains group cursor-pointer h-96 bg-gradient-to-br from-slate-800 to-slate-700 rounded-3xl overflow-hidden shadow-2xl hover:shadow-amber-500/50 transition-all hidden">
+                <div class="flip-card-inner h-full">
+                    <div class="flip-card-front h-full p-6 flex flex-col justify-between">
+                        <img src="https://images.unsplash.com/photo-1606800503032-86ad545b1b83?w=400&h=250&fit=crop" alt="Hyderabadi Biryani" class="w-full h-40 object-cover rounded-2xl mb-3">
+                        <div>
+                            <h3 class="text-xl font-bold mb-2">Hyderabadi Biryani</h3>
+                            <div class="flex justify-between items-center"><span class="text-amber-400 font-bold text-lg">₹480</span><span class="bg-red-500/30 px-2 py-1 rounded text-xs">Non-Veg</span></div>
+                        </div>
+                    </div>
+                    <div class="flip-card-back h-full p-6 bg-gradient-to-t from-amber-900/50 to-transparent flex flex-col justify-between">
+                        <div>
+                            <p class="text-sm mb-4">Fragrant basmati layered with marinated meat & aromatic spices. Complete one-pot meal with incredible aroma.</p>
+                            <div class="flex gap-2 flex-wrap mb-4"><span class="text-xs bg-orange-500/30 px-2 py-1 rounded">Non-Veg</span><span class="text-xs bg-red-500/30 px-2 py-1 rounded">Spicy</span></div>
+                        </div>
+                        <button class="share-btn w-full justify-center" onclick="shareMenuItem('Hyderabadi Biryani - ₹480')"><i class="fas fa-share-alt"></i> Share</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BREADS (5 items) -->
+            <div class="flip-card menu-item breads group cursor-pointer h-96 bg-gradient-to-br from-slate-800 to-slate-700 rounded-3xl overflow-hidden shadow-2xl hover:shadow-amber-500/50 transition-all hidden">
+                <div class="flip-card-inner h-full">
+                    <div class="flip-card-front h-full p-6 flex flex-col justify-between">
+                        <img src="https://images.unsplash.com/photo-1568901346375-23c9450fc529?w=400&h=250&fit=crop" alt="Butter Naan" class="w-full h-40 object-cover rounded-2xl mb-3">
+                        <div>
+                            <h3 class="text-xl font-bold mb-2">Butter Naan</h3>
+                            <div class="flex justify-between items-center"><span class="text-amber-400 font-bold text-lg">₹90</span><span class="bg-green-500/30 px-2 py-1 rounded text-xs">Veg</span></div>
+                        </div>
+                    </div>
+                    <div class="flip-card-back h-full p-6 bg-gradient-to-t from-amber-900/50 to-transparent flex flex-col justify-between">
+                        <div>
+                            <p class="text-sm mb-4">Soft, pillowy naan brushed with butter & garlic, baked in tandoor. Perfect with any curry.</p>
+                            <div class="flex gap-2 flex-wrap mb-4"><span class="text-xs bg-amber-500/30 px-2 py-1 rounded">Veg</span><span class="text-xs bg-yellow-500/30 px-2 py-1 rounded">Fresh</span></div>
+                        </div>
+                        <button class="share-btn w-full justify-center" onclick="shareMenuItem('Butter Naan - ₹90')"><i class="fas fa-share-alt"></i> Share</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card menu-item breads group cursor-pointer h-96 bg-gradient-to-br from-slate-800 to-slate-700 rounded-3xl overflow-hidden shadow-2xl hover:shadow-amber-500/50 transition-all hidden">
+                <div class="flip-card-inner h-full">
+                    <div class="flip-card-front h-full p-6 flex flex-col justify-between">
+                        <img src="https://images.unsplash.com/photo-1584162228214-e62e160ed359?w=400&h=250&fit=crop" alt="Garlic Naan" class="w-full h-40 object-cover rounded-2xl mb-3">
+                        <div>
+                            <h3 class="text-xl font-bold mb-2">Garlic Naan</h3>
+                            <div class="flex justify-between items-center"><span class="text-amber-400 font-bold text-lg">₹100</span><span class="bg-green-500/30 px-2 py-1 rounded text-xs">Veg</span></div>
+                        </div>
+                    </div>
+                    <div class="flip-card-back h-full p-6 bg-gradient-to-t from-amber-900/50 to-transparent flex flex-col justify-between">
+                        <div>
+                            <p class="text-sm mb-4">Naan topped with minced garlic, cilantro & butter. Aromatic, flavorful & baked to golden perfection.</p>
+                            <div class="flex gap-2 flex-wrap mb-4"><span class="text-xs bg-amber-500/30 px-2 py-1 rounded">Veg</span><span class="text-xs bg-orange-500/30 px-2 py-1 rounded">Aromatic</span></div>
+                        </div>
+                        <button class="share-btn w-full justify-center" onclick="shareMenuItem('Garlic Naan - ₹100')"><i class="fas fa-share-alt"></i> Share</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card menu-item breads group cursor-pointer h-96 bg-gradient-to-br from-slate-800 to-slate-700 rounded-3xl overflow-hidden shadow-2xl hover:shadow-amber-500/50 transition-all hidden">
+                <div class="flip-card-inner h-full">
+                    <div class="flip-card-front h-full p-6 flex flex-col justify-between">
+                        <img src="https://images.unsplash.com/photo-1590301157890-4810ed352733?w=400&h=250&fit=crop" alt="Tandoori Roti" class="w-full h-40 object-cover rounded-2xl mb-3">
+                        <div>
+                            <h3 class="text-xl font-bold mb-2">Tandoori Roti</h3>
+                            <div class="flex justify-between items-center"><span class="text-amber-400 font-bold text-lg">₹60</span><span class="bg-green-500/30 px-2 py-1 rounded text-xs">Veg</span></div>
+                        </div>
+                    </div>
+                    <div class="flip-card-back h-full p-6 bg-gradient-to-t from-amber-900/50 to-transparent flex flex-col justify-between">
+                        <div>
+                            <p class="text-sm mb-4">Thin, unleavened whole wheat bread baked in tandoor. Healthy, authentic & calorie-conscious option.</p>
+                            <div class="flex gap-2 flex-wrap mb-4"><span class="text-xs bg-amber-500/30 px-2 py-1 rounded">Veg</span><span class="text-xs bg-green-500/30 px-2 py-1 rounded">Healthy</span></div>
+                        </div>
+                        <button class="share-btn w-full justify-center" onclick="shareMenuItem('Tandoori Roti - ₹60')"><i class="fas fa-share-alt"></i> Share</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card menu-item breads group cursor-pointer h-96 bg-gradient-to-br from-slate-800 to-slate-700 rounded-3xl overflow-hidden shadow-2xl hover:shadow-amber-500/50 transition-all hidden">
+                <div class="flip-card-inner h-full">
+                    <div class="flip-card-front h-full p-6 flex flex-col justify-between">
+                        <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=400&h=250&fit=crop" alt="Paratha" class="w-full h-40 object-cover rounded-2xl mb-3">
+                        <div>
+                            <h3 class="text-xl font-bold mb-2">Butter Paratha</h3>
+                            <div class="flex justify-between items-center"><span class="text-amber-400 font-bold text-lg">₹80</span><span class="bg-green-500/30 px-2 py-1 rounded text-xs">Veg</span></div>
+                        </div>
+                    </div>
+                    <div class="flip-card-back h-full p-6 bg-gradient-to-t from-amber-900/50 to-transparent flex flex-col justify-between">
+                        <div>
+                            <p class="text-sm mb-4">Flaky layered bread made with butter & ghee. Rich, indulgent & perfect for breakfast or with curries.</p>
+                            <div class="flex gap-2 flex-wrap mb-4"><span class="text-xs bg-amber-500/30 px-2 py-1 rounded">Veg</span><span class="text-xs bg-yellow-500/30 px-2 py-1 rounded">Flaky</span></div>
+                        </div>
+                        <button class="share-btn w-full justify-center" onclick="shareMenuItem('Butter Paratha - ₹80')"><i class="fas fa-share-alt"></i> Share</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card menu-item breads group cursor-pointer h-96 bg-gradient-to-br from-slate-800 to-slate-700 rounded-3xl overflow-hidden shadow-2xl hover:shadow-amber-500/50 transition-all hidden">
+                <div class="flip-card-inner h-full">
+                    <div class="flip-card-front h-full p-6 flex flex-col justify-between">
+                        <img src="https://images.unsplash.com/photo-1568901346375-23c9450fc529?w=400&h=250&fit=crop" alt="Paneer Kulcha" class="w-full h-40 object-cover rounded-2xl mb-3">
+                        <div>
+                            <h3 class="text-xl font-bold mb-2">Paneer Kulcha</h3>
+                            <div class="flex justify-between items-center"><span class="text-amber-400 font-bold text-lg">₹120</span><span class="bg-green-500/30 px-2 py-1 rounded text-xs">Veg</span></div>
+                        </div>
+                    </div>
+                    <div class="flip-card-back h-full p-6 bg-gradient-to-t from-amber-900/50 to-transparent flex flex-col justify-between">
+                        <div>
+                            <p class="text-sm mb-4">Soft bread stuffed with cottage cheese, spices & herbs. A complete meal baked to golden perfection!</p>
+                            <div class="flex gap-2 flex-wrap mb-4"><span class="text-xs bg-amber-500/30 px-2 py-1 rounded">Veg</span><span class="text-xs bg-purple-500/30 px-2 py-1 rounded">Stuffed</span></div>
+                        </div>
+                        <button class="share-btn w-full justify-center" onclick="shareMenuItem('Paneer Kulcha - ₹120')"><i class="fas fa-share-alt"></i> Share</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DESSERTS (5 items) -->
+            <div class="flip-card menu-item desserts group cursor-pointer h-96 bg-gradient-to-br from-slate-800 to-slate-700 rounded-3xl overflow-hidden shadow-2xl hover:shadow-amber-500/50 transition-all hidden">
+                <div class="flip-card-inner h-full">
+                    <div class="flip-card-front h-full p-6 flex flex-col justify-between">
+                        <img src="https://images.unsplash.com/photo-1585518419759-a7a3dd7b4e0a?w=400&h=250&fit=crop" alt="Gulab Jamun" class="w-full h-40 object-cover rounded-2xl mb-3">
+                        <div>
+                            <h3 class="text-xl font-bold mb-2">Gulab Jamun</h3>
+                            <div class="flex justify-between items-center"><span class="text-amber-400 font-bold text-lg">₹120</span><span class="bg-green-500/30 px-2 py-1 rounded text-xs">Veg</span></div>
+                        </div>
+                    </div>
+                    <div class="flip-card-back h-full p-6 bg-gradient-to-t from-amber-900/50 to-transparent flex flex-col justify-between">
+                        <div>
+                            <p class="text-sm mb-4">Milk-solid dumplings soaked in warm sugar syrup with rose, cardamom & saffron. Pure bliss!</p>
+                            <div class="flex gap-2 flex-wrap mb-4"><span class="text-xs bg-amber-500/30 px-2 py-1 rounded">Veg</span><span class="text-xs bg-pink-500/30 px-2 py-1 rounded">Sweet</span></div>
+                        </div>
+                        <button class="share-btn w-full justify-center" onclick="shareMenuItem('Gulab Jamun - ₹120')"><i class="fas fa-share-alt"></i> Share</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card menu-item desserts group cursor-pointer h-96 bg-gradient-to-br from-slate-800 to-slate-700 rounded-3xl overflow-hidden shadow-2xl hover:shadow-amber-500/50 transition-all hidden">
+                <div class="flip-card-inner h-full">
+                    <div class="flip-card-front h-full p-6 flex flex-col justify-between">
+                        <img src="https://images.unsplash.com/photo-1585301783584-d9e0f0c1d9e1?w=400&h=250&fit=crop" alt="Kheer" class="w-full h-40 object-cover rounded-2xl mb-3">
+                        <div>
+                            <h3 class="text-xl font-bold mb-2">Kheer (Rice Pudding)</h3>
+                            <div class="flex justify-between items-center"><span class="text-amber-400 font-bold text-lg">₹150</span><span class="bg-green-500/30 px-2 py-1 rounded text-xs">Veg</span></div>
+                        </div>
+                    </div>
+                    <div class="flip-card-back h-full p-6 bg-gradient-to-t from-amber-900/50 to-transparent flex flex-col justify-between">
+                        <div>
+                            <p class="text-sm mb-4">Creamy rice pudding with milk, rice, nuts & aromatic spices. Served chilled. Comforting traditional dessert.</p>
+                            <div class="flex gap-2 flex-wrap mb-4"><span class="text-xs bg-amber-500/30 px-2 py-1 rounded">Veg</span><span class="text-xs bg-blue-500/30 px-2 py-1 rounded">Creamy</span></div>
+                        </div>
+                        <button class="share-btn w-full justify-center" onclick="shareMenuItem('Kheer - ₹150')"><i class="fas fa-share-alt"></i> Share</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card menu-item desserts group cursor-pointer h-96 bg-gradient-to-br from-slate-800 to-slate-700 rounded-3xl overflow-hidden shadow-2xl hover:shadow-amber-500/50 transition-all hidden">
+                <div class="flip-card-inner h-full">
+                    <div class="flip-card-front h-full p-6 flex flex-col justify-between">
+                        <img src="https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?w=400&h=250&fit=crop" alt="Rasmalai" class="w-full h-40 object-cover rounded-2xl mb-3">
+                        <div>
+                            <h3 class="text-xl font-bold mb-2">Rasmalai</h3>
+                            <div class="flex justify-between items-center"><span class="text-amber-400 font-bold text-lg">₹180</span><span class="bg-green-500/30 px-2 py-1 rounded text-xs">Veg</span></div>
+                        </div>
+                    </div>
+                    <div class="flip-card-back h-full p-6 bg-gradient-to-t from-amber-900/50 to-transparent flex flex-col justify-between">
+                        <div>
+                            <p class="text-sm mb-4">Cottage cheese dumplings soaked in sweet flavored milk with cardamom, saffron & nuts. Royal delicacy!</p>
+                            <div class="flex gap-2 flex-wrap mb-4"><span class="text-xs bg-amber-500/30 px-2 py-1 rounded">Veg</span><span class="text-xs bg-purple-500/30 px-2 py-1 rounded">Royal</span></div>
+                        </div>
+                        <button class="share-btn w-full justify-center" onclick="shareMenuItem('Rasmalai - ₹180')"><i class="fas fa-share-alt"></i> Share</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card menu-item desserts group cursor-pointer h-96 bg-gradient-to-br from-slate-800 to-slate-700 rounded-3xl overflow-hidden shadow-2xl hover:shadow-amber-500/50 transition-all hidden">
+                <div class="flip-card-inner h-full">
+                    <div class="flip-card-front h-full p-6 flex flex-col justify-between">
+                        <img src="https://images.unsplash.com/photo-1599599810694-b5ac4dd64b61?w=400&h=250&fit=crop" alt="Jalebi" class="w-full h-40 object-cover rounded-2xl mb-3">
+                        <div>
+                            <h3 class="text-xl font-bold mb-2">Jalebi</h3>
+                            <div class="flex justify-between items-center"><span class="text-amber-400 font-bold text-lg">₹100</span><span class="bg-green-500/30 px-2 py-1 rounded text-xs">Veg</span></div>
+                        </div>
+                    </div>
+                    <div class="flip-card-back h-full p-6 bg-gradient-to-t from-amber-900/50 to-transparent flex flex-col justify-between">
+                        <div>
+                            <p class="text-sm mb-4">Spiral-shaped deep-fried sweet soaked in sugar syrup & saffron. Crispy, crunchy & perfectly sweet!</p>
+                            <div class="flex gap-2 flex-wrap mb-4"><span class="text-xs bg-amber-500/30 px-2 py-1 rounded">Veg</span><span class="text-xs bg-yellow-500/30 px-2 py-1 rounded">Crispy</span></div>
+                        </div>
+                        <button class="share-btn w-full justify-center" onclick="shareMenuItem('Jalebi - ₹100')"><i class="fas fa-share-alt"></i> Share</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card menu-item desserts group cursor-pointer h-96 bg-gradient-to-br from-slate-800 to-slate-700 rounded-3xl overflow-hidden shadow-2xl hover:shadow-amber-500/50 transition-all hidden">
+                <div class="flip-card-inner h-full">
+                    <div class="flip-card-front h-full p-6 flex flex-col justify-between">
+                        <img src="https://images.unsplash.com/photo-1599599810739-49f3148d9992?w=400&h=250&fit=crop" alt="Besan Laddu" class="w-full h-40 object-cover rounded-2xl mb-3">
+                        <div>
+                            <h3 class="text-xl font-bold mb-2">Besan Laddu</h3>
+                            <div class="flex justify-between items-center"><span class="text-amber-400 font-bold text-lg">₹120</span><span class="bg-green-500/30 px-2 py-1 rounded text-xs">Veg</span></div>
+                        </div>
+                    </div>
+                    <div class="flip-card-back h-full p-6 bg-gradient-to-t from-amber-900/50 to-transparent flex flex-col justify-between">
+                        <div>
+                            <p class="text-sm mb-4">Round-shaped sweet from gram flour, ghee, nuts & cardamom. Traditional, aromatic & melt-in-mouth!</p>
+                            <div class="flex gap-2 flex-wrap mb-4"><span class="text-xs bg-amber-500/30 px-2 py-1 rounded">Veg</span><span class="text-xs bg-orange-500/30 px-2 py-1 rounded">Aromatic</span></div>
+                        </div>
+                        <button class="share-btn w-full justify-center" onclick="shareMenuItem('Besan Laddu - ₹120')"><i class="fas fa-share-alt"></i> Share</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DRINKS (5 items) -->
+            <div class="flip-card menu-item drinks group cursor-pointer h-96 bg-gradient-to-br from-slate-800 to-slate-700 rounded-3xl overflow-hidden shadow-2xl hover:shadow-amber-500/50 transition-all hidden">
+                <div class="flip-card-inner h-full">
+                    <div class="flip-card-front h-full p-6 flex flex-col justify-between">
+                        <img src="https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?w=400&h=250&fit=crop" alt="Sweet Lassi" class="w-full h-40 object-cover rounded-2xl mb-3">
+                        <div>
+                            <h3 class="text-xl font-bold mb-2">Sweet Lassi</h3>
+                            <div class="flex justify-between items-center"><span class="text-amber-400 font-bold text-lg">₹80</span><span class="bg-green-500/30 px-2 py-1 rounded text-xs">Veg</span></div>
+                        </div>
+                    </div>
+                    <div class="flip-card-back h-full p-6 bg-gradient-to-t from-amber-900/50 to-transparent flex flex-col justify-between">
+                        <div>
+                            <p class="text-sm mb-4">Chilled yogurt drink with sugar, cardamom & rose. Creamy, refreshing & perfect on hot days.</p>
+                            <div class="flex gap-2 flex-wrap mb-4"><span class="text-xs bg-amber-500/30 px-2 py-1 rounded">Veg</span><span class="text-xs bg-blue-500/30 px-2 py-1 rounded">Refreshing</span></div>
+                        </div>
+                        <button class="share-btn w-full justify-center" onclick="shareMenuItem('Sweet Lassi - ₹80')"><i class="fas fa-share-alt"></i> Share</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card menu-item drinks group cursor-pointer h-96 bg-gradient-to-br from-slate-800 to-slate-700 rounded-3xl overflow-hidden shadow-2xl hover:shadow-amber-500/50 transition-all hidden">
+                <div class="flip-card-inner h-full">
+                    <div class="flip-card-front h-full p-6 flex flex-col justify-between">
+                        <img src="https://images.unsplash.com/photo-1599599810694-b5ac4dd64b61?w=400&h=250&fit=crop" alt="Mango Shake" class="w-full h-40 object-cover rounded-2xl mb-3">
+                        <div>
+                            <h3 class="text-xl font-bold mb-2">Mango Shake</h3>
+                            <div class="flex justify-between items-center"><span class="text-amber-400 font-bold text-lg">₹120</span><span class="bg-green-500/30 px-2 py-1 rounded text-xs">Veg</span></div>
+                        </div>
+                    </div>
+                    <div class="flip-card-back h-full p-6 bg-gradient-to-t from-amber-900/50 to-transparent flex flex-col justify-between">
+                        <div>
+                            <p class="text-sm mb-4">Creamy shake with fresh mango pulp, milk & ice. Sweet, fruity & delicious seasonal favorite!</p>
+                            <div class="flex gap-2 flex-wrap mb-4"><span class="text-xs bg-amber-500/30 px-2 py-1 rounded">Veg</span><span class="text-xs bg-orange-500/30 px-2 py-1 rounded">Fruity</span></div>
+                        </div>
+                        <button class="share-btn w-full justify-center" onclick="shareMenuItem('Mango Shake - ₹120')"><i class="fas fa-share-alt"></i> Share</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card menu-item drinks group cursor-pointer h-96 bg-gradient-to-br from-slate-800 to-slate-700 rounded-3xl overflow-hidden shadow-2xl hover:shadow-amber-500/50 transition-all hidden">
+                <div class="flip-card-inner h-full">
+                    <div class="flip-card-front h-full p-6 flex flex-col justify-between">
+                        <img src="https://images.unsplash.com/photo-1597318066070-a0f2d808b01a?w=400&h=250&fit=crop" alt="Indian Chai" class="w-full h-40 object-cover rounded-2xl mb-3">
+                        <div>
+                            <h3 class="text-xl font-bold mb-2">Indian Masala Chai</h3>
+                            <div class="flex justify-between items-center"><span class="text-amber-400 font-bold text-lg">₹40</span><span class="bg-green-500/30 px-2 py-1 rounded text-xs">Veg</span></div>
+                        </div>
+                    </div>
+                    <div class="flip-card-back h-full p-6 bg-gradient-to-t from-amber-900/50 to-transparent flex flex-col justify-between">
+                        <div>
+                            <p class="text-sm mb-4">Aromatic tea brewed with milk, spices & herbs. Warm, comforting & quintessentially Indian!</p>
+                            <div class="flex gap-2 flex-wrap mb-4"><span class="text-xs bg-amber-500/30 px-2 py-1 rounded">Veg</span><span class="text-xs bg-yellow-500/30 px-2 py-1 rounded">Aromatic</span></div>
+                        </div>
+                        <button class="share-btn w-full justify-center" onclick="shareMenuItem('Indian Masala Chai - ₹40')"><i class="fas fa-share-alt"></i> Share</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card menu-item drinks group cursor-pointer h-96 bg-gradient-to-br from-slate-800 to-slate-700 rounded-3xl overflow-hidden shadow-2xl hover:shadow-amber-500/50 transition-all hidden">
+                <div class="flip-card-inner h-full">
+                    <div class="flip-card-front h-full p-6 flex flex-col justify-between">
+                        <img src="https://images.unsplash.com/photo-1567701285241-02d4d8f6932d?w=400&h=250&fit=crop" alt="Iced Tea" class="w-full h-40 object-cover rounded-2xl mb-3">
+                        <div>
+                            <h3 class="text-xl font-bold mb-2">Iced Lemon Tea</h3>
+                            <div class="flex justify-between items-center"><span class="text-amber-400 font-bold text-lg">₹60</span><span class="bg-green-500/30 px-2 py-1 rounded text-xs">Veg</span></div>
+                        </div>
+                    </div>
+                    <div class="flip-card-back h-full p-6 bg-gradient-to-t from-amber-900/50 to-transparent flex flex-col justify-between">
+                        <div>
+                            <p class="text-sm mb-4">Chilled black tea with fresh lemon, honey & ice. Refreshing, tangy & perfect after meal.</p>
+                            <div class="flex gap-2 flex-wrap mb-4"><span class="text-xs bg-amber-500/30 px-2 py-1 rounded">Veg</span><span class="text-xs bg-blue-500/30 px-2 py-1 rounded">Refreshing</span></div>
+                        </div>
+                        <button class="share-btn w-full justify-center" onclick="shareMenuItem('Iced Lemon Tea - ₹60')"><i class="fas fa-share-alt"></i> Share</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card menu-item drinks group cursor-pointer h-96 bg-gradient-to-br from-slate-800 to-slate-700 rounded-3xl overflow-hidden shadow-2xl hover:shadow-amber-500/50 transition-all hidden">
+                <div class="flip-card-inner h-full">
+                    <div class="flip-card-front h-full p-6 flex flex-col justify-between">
+                        <img src="https://images.unsplash.com/photo-1554866585-c4db4f1e32f2?w=400&h=250&fit=crop" alt="Masala Cola" class="w-full h-40 object-cover rounded-2xl mb-3">
+                        <div>
+                            <h3 class="text-xl font-bold mb-2">Masala Cola</h3>
+                            <div class="flex justify-between items-center"><span class="text-amber-400 font-bold text-lg">₹50</span><span class="bg-green-500/30 px-2 py-1 rounded text-xs">Veg</span></div>
+                        </div>
+                    </div>
+                    <div class="flip-card-back h-full p-6 bg-gradient-to-t from-amber-900/50 to-transparent flex flex-col justify-between">
+                        <div>
+                            <p class="text-sm mb-4">Sparkling cola infused with Indian spices like cardamom, ginger & cinnamon. Unique twist!</p>
+                            <div class="flex gap-2 flex-wrap mb-4"><span class="text-xs bg-amber-500/30 px-2 py-1 rounded">Veg</span><span class="text-xs bg-purple-500/30 px-2 py-1 rounded">Unique</span></div>
+                        </div>
+                        <button class="share-btn w-full justify-center" onclick="shareMenuItem('Masala Cola - ₹50')"><i class="fas fa-share-alt"></i> Share</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    </section>
+
+    <!-- Meet Our Chefs Section -->
+    <section id="chefs" class="py-20 px-4 md:px-6 bg-gradient-to-b from-slate-800/50 to-slate-900">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">👨‍🍳 Meet Our Master Chefs</h2>
+                <p class="text-gray-300 text-lg">Award-winning culinary experts with decades of experience</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Chef 1 -->
+                <div class="bg-gradient-to-b from-slate-700 to-slate-800 rounded-3xl overflow-hidden shadow-2xl hover:shadow-amber-500/50 transition transform hover:scale-105">
+                    <div class="h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1495521821757-a1efb6729352?w=400&h=400&fit=crop" alt="Chef Arjun Patel" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6 text-center">
+                        <h3 class="text-2xl font-bold mb-2">Arjun Patel</h3>
+                        <p class="text-amber-400 font-semibold mb-3">Executive Chef & Founder</p>
+                        <p class="text-sm text-gray-300 mb-4">25 years of culinary expertise, trained in France & India. Michelin-star experienced.</p>
+                        <div class="flex justify-center gap-3">
+                            <span class="text-xs bg-amber-500/30 px-3 py-1 rounded-full">Michelin-Star</span>
+                            <span class="text-xs bg-blue-500/30 px-3 py-1 rounded-full">Award Winner</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chef 2 -->
+                <div class="bg-gradient-to-b from-slate-700 to-slate-800 rounded-3xl overflow-hidden shadow-2xl hover:shadow-amber-500/50 transition transform hover:scale-105">
+                    <div class="h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1484723969541-c48532e3df66?w=400&h=400&fit=crop" alt="Chef Priya Sharma" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6 text-center">
+                        <h3 class="text-2xl font-bold mb-2">Priya Sharma</h3>
+                        <p class="text-amber-400 font-semibold mb-3">Sous Chef - Vegetarian Cuisine</p>
+                        <p class="text-sm text-gray-300 mb-4">18 years of experience specializing in vegetarian & vegan Indian dishes.</p>
+                        <div class="flex justify-center gap-3">
+                            <span class="text-xs bg-green-500/30 px-3 py-1 rounded-full">Vegetarian Expert</span>
+                            <span class="text-xs bg-purple-500/30 px-3 py-1 rounded-full">Innovator</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chef 3 -->
+                <div class="bg-gradient-to-b from-slate-700 to-slate-800 rounded-3xl overflow-hidden shadow-2xl hover:shadow-amber-500/50 transition transform hover:scale-105">
+                    <div class="h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1618072083973-05a0d8e9d2e0?w=400&h=400&fit=crop" alt="Chef Vikram Singh" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6 text-center">
+                        <h3 class="text-2xl font-bold mb-2">Vikram Singh</h3>
+                        <p class="text-amber-400 font-semibold mb-3">Head Chef - Non-Vegetarian</p>
+                        <p class="text-sm text-gray-300 mb-4">20 years mastering traditional North Indian & international cuisines.</p>
+                        <div class="flex justify-center gap-3">
+                            <span class="text-xs bg-orange-500/30 px-3 py-1 rounded-full">Tandoor Master</span>
+                            <span class="text-xs bg-red-500/30 px-3 py-1 rounded-full">Meat Specialist</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chef 4 -->
+                <div class="bg-gradient-to-b from-slate-700 to-slate-800 rounded-3xl overflow-hidden shadow-2xl hover:shadow-amber-500/50 transition transform hover:scale-105">
+                    <div class="h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1577003833154-a92bbd3d8d5f?w=400&h=400&fit=crop" alt="Chef Deepa Reddy" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6 text-center">
+                        <h3 class="text-2xl font-bold mb-2">Deepa Reddy</h3>
+                        <p class="text-amber-400 font-semibold mb-3">Pastry Chef & Dessert Artist</p>
+                        <p class="text-sm text-gray-300 mb-4">15 years creating exquisite desserts blending traditional & modern techniques.</p>
+                        <div class="flex justify-center gap-3">
+                            <span class="text-xs bg-pink-500/30 px-3 py-1 rounded-full">Pastry Artist</span>
+                            <span class="text-xs bg-yellow-500/30 px-3 py-1 rounded-full">Sweet Master</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-16 bg-gradient-to-r from-amber-500/10 to-orange-500/10 rounded-3xl p-8 text-center border border-amber-500/30">
+                <h3 class="text-2xl font-bold mb-4">Why Choose Our Chefs?</h3>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div>
+                        <div class="text-3xl mb-2">🏆</div>
+                        <p><span class="text-amber-400 font-bold">International Awards</span> - Recognized globally for culinary excellence</p>
+                    </div>
+                    <div>
+                        <div class="text-3xl mb-2">🌍</div>
+                        <p><span class="text-amber-400 font-bold">Global Training</span> - Trained in France, Italy, Thailand & India</p>
+                    </div>
+                    <div>
+                        <div class="text-3xl mb-2">🥘</div>
+                        <p><span class="text-amber-400 font-bold">Authentic Recipes</span> - Family recipes passed down for generations</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="about" class="py-20 px-4 md:px-6 bg-slate-800/50">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-12">About Savoria</h2>
+            <div class="grid md:grid-cols-2 gap-12 items-center mb-16">
+                <div>
+                    <p class="text-lg text-gray-300 mb-6 leading-relaxed">
+                        Savoria is more than just a restaurant—it's a culinary journey that celebrates the rich heritage of Indian cuisine while embracing modern innovation. Founded in 2015 by Chef Arjun Patel, our establishment has become a beacon of gastronomic excellence in Chennai.
+                    </p>
+                    <p class="text-lg text-gray-300 mb-6 leading-relaxed">
+                        With a team of 25 dedicated culinary professionals, we source seasonal ingredients directly from Tamil Nadu farms, ensuring freshness and quality in every dish. Our commitment to sustainability and local sourcing reflects our deep connection to the community.
+                    </p>
+                    <p class="text-lg text-gray-300 mb-6 leading-relaxed">
+                        Whether you're celebrating a special occasion or enjoying a casual meal, Savoria offers an unforgettable dining experience that combines authentic flavors with contemporary presentation.
+                    </p>
+                </div>
+                <div class="rounded-3xl overflow-hidden shadow-2xl">
+                    <img src="https://images.unsplash.com/photo-1514432324607-2e467f4af445?w=600&h=400&fit=crop" alt="Restaurant Ambiance" class="w-full h-full object-cover">
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-4 gap-6 text-center mb-16">
+                <div class="bg-gradient-to-br from-amber-500/20 to-orange-500/20 p-8 rounded-2xl border border-amber-500/30">
+                    <div class="text-4xl font-bold text-amber-400 mb-2">10+</div>
+                    <p class="text-gray-300">Years of Excellence</p>
+                </div>
+                <div class="bg-gradient-to-br from-amber-500/20 to-orange-500/20 p-8 rounded-2xl border border-amber-500/30">
+                    <div class="text-4xl font-bold text-amber-400 mb-2">25</div>
+                    <p class="text-gray-300">Expert Chefs</p>
+                </div>
+                <div class="bg-gradient-to-br from-amber-500/20 to-orange-500/20 p-8 rounded-2xl border border-amber-500/30">
+                    <div class="text-4xl font-bold text-amber-400 mb-2">50K+</div>
+                    <p class="text-gray-300">Happy Customers</p>
+                </div>
+                <div class="bg-gradient-to-br from-amber-500/20 to-orange-500/20 p-8 rounded-2xl border border-amber-500/30">
+                    <div class="text-4xl font-bold text-amber-400 mb-2">4.8★</div>
+                    <p class="text-gray-300">Average Rating</p>
+                </div>
+            </div>
+
+            <div class="bg-gradient-to-r from-amber-900/30 to-orange-900/30 rounded-3xl p-12 border border-amber-500/30">
+                <h3 class="text-3xl font-bold mb-8 text-center">Our Commitment</h3>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="text-center">
+                        <div class="text-4xl mb-4">♻️</div>
+                        <h4 class="text-xl font-bold mb-3 text-amber-400">Sustainability</h4>
+                        <p class="text-gray-300">We use eco-friendly practices and support local farmers for a better future.</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-4xl mb-4">🎯</div>
+                        <h4 class="text-xl font-bold mb-3 text-amber-400">Quality</h4>
+                        <p class="text-gray-300">Every dish is prepared with premium ingredients and meticulous attention to detail.</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-4xl mb-4">❤️</div>
+                        <h4 class="text-xl font-bold mb-3 text-amber-400">Hospitality</h4>
+                        <p class="text-gray-300">Your satisfaction is our priority. We treat every guest like family.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- History Section -->
+    <section id="history" class="py-20 px-4 md:px-6 max-w-7xl mx-auto">
+        <h2 class="text-4xl md:text-5xl font-bold text-center mb-16">🕐 Our Journey</h2>
+        <div class="max-w-4xl mx-auto">
+            <div class="space-y-8">
+                <!-- 2015 -->
+                <div class="flex gap-6">
+                    <div class="flex-shrink-0 flex items-center">
+                        <div class="flex h-12 w-12 items-center justify-center rounded-full bg-amber-500">
+                            <span class="h-3 w-3 rounded-full bg-black"></span>
+                        </div>
+                        <div class="h-full w-1 bg-amber-500 ml-4"></div>
+                    </div>
+                    <div class="bg-gradient-to-r from-amber-900/30 to-orange-900/30 p-6 rounded-2xl border border-amber-500/30 flex-grow">
+                        <h4 class="text-2xl font-bold text-amber-400 mb-2">2015 - The Beginning</h4>
+                        <p class="text-gray-300">Opened our first location on Marina Beach with Chef Arjun's vision of bringing premium Indian fusion cuisine to Chennai. Started with just 50 seats and a team of 5 chefs.</p>
+                    </div>
+                </div>
+
+                <!-- 2017 -->
+                <div class="flex gap-6">
+                    <div class="flex-shrink-0 flex items-center">
+                        <div class="flex h-12 w-12 items-center justify-center rounded-full bg-amber-500">
+                            <span class="h-3 w-3 rounded-full bg-black"></span>
+                        </div>
+                        <div class="h-full w-1 bg-amber-500 ml-4"></div>
+                    </div>
+                    <div class="bg-gradient-to-r from-amber-900/30 to-orange-900/30 p-6 rounded-2xl border border-amber-500/30 flex-grow">
+                        <h4 class="text-2xl font-bold text-amber-400 mb-2">2017 - First Recognition</h4>
+                        <p class="text-gray-300">Received 'Best Indian Restaurant' award from Chennai Culinary Association. Expanded to 150 seats and introduced our signature menu featuring fusion dishes.</p>
+                    </div>
+                </div>
+
+                <!-- 2019 -->
+                <div class="flex gap-6">
+                    <div class="flex-shrink-0 flex items-center">
+                        <div class="flex h-12 w-12 items-center justify-center rounded-full bg-amber-500">
+                            <span class="h-3 w-3 rounded-full bg-black"></span>
+                        </div>
+                        <div class="h-full w-1 bg-amber-500 ml-4"></div>
+                    </div>
+                    <div class="bg-gradient-to-r from-amber-900/30 to-orange-900/30 p-6 rounded-2xl border border-amber-500/30 flex-grow">
+                        <h4 class="text-2xl font-bold text-amber-400 mb-2">2019 - Expansion</h4>
+                        <p class="text-gray-300">Opened second location in Nungambakkam. Grew to 25 team members. Featured in national food magazines and won 'Chef of the Year' for Arjun Patel.</p>
+                    </div>
+                </div>
+
+                <!-- 2021 -->
+                <div class="flex gap-6">
+                    <div class="flex-shrink-0 flex items-center">
+                        <div class="flex h-12 w-12 items-center justify-center rounded-full bg-amber-500">
+                            <span class="h-3 w-3 rounded-full bg-black"></span>
+                        </div>
+                        <div class="h-full w-1 bg-amber-500 ml-4"></div>
+                    </div>
+                    <div class="bg-gradient-to-r from-amber-900/30 to-orange-900/30 p-6 rounded-2xl border border-amber-500/30 flex-grow">
+                        <h4 class="text-2xl font-bold text-amber-400 mb-2">2021 - Digital Innovation</h4>
+                        <p class="text-gray-300">Launched online ordering and home delivery service. Implemented digital booking system. Featured on multiple food platforms with 4.8+ ratings.</p>
+                    </div>
+                </div>
+
+                <!-- 2024 -->
+                <div class="flex gap-6">
+                    <div class="flex-shrink-0 flex items-center">
+                        <div class="flex h-12 w-12 items-center justify-center rounded-full bg-amber-500">
+                            <span class="h-3 w-3 rounded-full bg-black"></span>
+                        </div>
+                    </div>
+                    <div class="bg-gradient-to-r from-amber-900/30 to-orange-900/30 p-6 rounded-2xl border border-amber-500/30 flex-grow">
+                        <h4 class="text-2xl font-bold text-amber-400 mb-2">2024 - Global Recognition</h4>
+                        <p class="text-gray-300">Recognized internationally for culinary excellence. Became a destination restaurant attracting food enthusiasts from across India and abroad. Team now includes 25+ skilled professionals.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section id="booking" class="py-20 px-4 md:px-6 bg-gradient-to-r from-amber-500/5 to-purple-500/5 relative">
+        <div class="absolute inset-0 opacity-5">
+            <div class="absolute top-10 right-10 w-72 h-72 bg-amber-400 rounded-full mix-blend-multiply filter blur-3xl"></div>
+        </div>
+        <div class="max-w-4xl mx-auto relative z-10">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">🪑 Book Your Table</h2>
+                <p class="text-lg text-gray-300">Secure your reservation in just 60 seconds. We're open Mon-Sun, 12 PM - 11 PM</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Booking Form -->
+                <div class="bg-slate-800/80 backdrop-blur-md p-8 rounded-3xl border border-slate-700/50">
+                    <form id="bookingForm" class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Full Name *</label>
+                            <input type="text" placeholder="Enter your name" class="w-full p-3 bg-slate-700/50 border border-slate-600 rounded-xl focus:border-amber-400 focus:outline-none focus:ring-2 focus:ring-amber-400/30 transition" required>
+                        </div>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Email *</label>
+                                <input type="email" placeholder="your@email.com" class="w-full p-3 bg-slate-700/50 border border-slate-600 rounded-xl focus:border-amber-400 focus:outline-none focus:ring-2 focus:ring-amber-400/30 transition" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Phone *</label>
+                                <input type="tel" placeholder="+91 XXXXX XXXXX" class="w-full p-3 bg-slate-700/50 border border-slate-600 rounded-xl focus:border-amber-400 focus:outline-none focus:ring-2 focus:ring-amber-400/30 transition" required>
+                            </div>
+                        </div>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Date & Time *</label>
+                                <input id="datetime" type="text" placeholder="Select date & time" class="w-full p-3 bg-slate-700/50 border border-slate-600 rounded-xl focus:border-amber-400 focus:outline-none focus:ring-2 focus:ring-amber-400/30 transition cursor-pointer" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Party Size *</label>
+                                <select class="w-full p-3 bg-slate-700/50 border border-slate-600 rounded-xl focus:border-amber-400 focus:outline-none focus:ring-2 focus:ring-amber-400/30 transition" required>
+                                    <option>Select number of guests</option>
+                                    <option>1 Person</option>
+                                    <option>2 People</option>
+                                    <option>3 People</option>
+                                    <option>4 People</option>
+                                    <option>5-6 People</option>
+                                    <option>7-8 People</option>
+                                    <option>9-10 People</option>
+                                    <option>11+ People (Call Us)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Special Requests</label>
+                            <textarea placeholder="Any dietary preferences, allergies, or special occasion?" class="w-full p-3 bg-slate-700/50 border border-slate-600 rounded-xl focus:border-amber-400 focus:outline-none focus:ring-2 focus:ring-amber-400/30 transition h-24 resize-none"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-gradient-to-r from-amber-500 to-orange-500 px-8 py-4 rounded-xl text-lg font-bold hover:from-amber-400 hover:to-orange-400 transition transform hover:scale-105 shadow-lg">
+                            <i class="fas fa-check-circle"></i> Reserve Table Now
+                        </button>
+                        <p class="text-xs text-gray-400 text-center">✓ Instant confirmation via email | ✓ Free cancellation up to 2 hours before</p>
+                    </form>
+                </div>
+
+                <!-- Information -->
+                <div class="space-y-6">
+                    <div class="bg-slate-800/80 backdrop-blur-md p-6 rounded-2xl border border-slate-700/50">
+                        <h3 class="text-xl font-bold mb-4 text-amber-400">📞 Contact Information</h3>
+                        <div class="space-y-3">
+                            <p class="flex items-center gap-3"><span class="text-amber-400 text-xl">📱</span><span>+91-44-1234-5678</span></p>
+                            <p class="flex items-center gap-3"><span class="text-amber-400 text-xl">✉️</span><span>hello@savoria.in</span></p>
+                            <p class="flex items-center gap-3"><span class="text-amber-400 text-xl">⏰</span><span>Mon-Sun, 12 PM - 11 PM</span></p>
+                            <p class="flex items-center gap-3"><span class="text-amber-400 text-xl">📍</span><span>123 Marina Beach Rd, Chennai</span></p>
+                        </div>
+                    </div>
+
+                    <div class="bg-gradient-to-br from-amber-900/40 to-orange-900/40 p-6 rounded-2xl border border-amber-500/30">
+                        <h3 class="text-xl font-bold mb-4">✨ Why Book With Us?</h3>
+                        <ul class="space-y-3 text-sm">
+                            <li class="flex items-start gap-2">
+                                <span class="text-amber-400 mt-1">✓</span>
+                                <span>Premium ambiance in the heart of Chennai</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-amber-400 mt-1">✓</span>
+                                <span>Award-winning chefs prepare fresh dishes daily</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-amber-400 mt-1">✓</span>
+                                <span>Affordable pricing (₹350-₹650 for main courses)</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-amber-400 mt-1">✓</span>
+                                <span>Instant confirmation & flexible cancellation</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-amber-400 mt-1">✓</span>
+                                <span>Special packages for celebrations & events</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-slate-800/80 backdrop-blur-md p-6 rounded-2xl border border-slate-700/50">
+                        <h3 class="text-xl font-bold mb-3">🎉 Special Occasions?</h3>
+                        <p class="text-sm mb-4 text-gray-300">Celebrate birthdays, anniversaries, proposals & corporate events with us. We offer customized packages!</p>
+                        <button class="w-full bg-slate-700 hover:bg-slate-600 px-4 py-2 rounded-lg transition text-sm">Contact for Event Bookings</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <section id="location" class="py-20 px-4 md:px-6 max-w-7xl mx-auto">
+        <h2 class="text-4xl md:text-5xl font-bold text-center mb-12">📍 Visit Us</h2>
+        <div class="grid md:grid-cols-2 gap-8">
+            <div>
+                <div class="bg-gradient-to-br from-slate-800 to-slate-700 rounded-3xl p-8 h-full">
+                    <h3 class="text-3xl font-bold mb-6 text-amber-400">Savoria Chennai</h3>
+                    <div class="space-y-6">
+                        <div class="flex gap-4">
+                            <div class="text-2xl text-amber-400 flex-shrink-0">📍</div>
+                            <div>
+                                <p class="font-semibold mb-1">Address</p>
+                                <p class="text-gray-300">123 Marina Beach Rd<br>Chennai, Tamil Nadu 600028<br>India</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="text-2xl text-amber-400 flex-shrink-0">📞</div>
+                            <div>
+                                <p class="font-semibold mb-1">Phone</p>
+                                <p class="text-gray-300"><a href="tel:+914412345678" class="hover:text-amber-400 transition">+91-44-1234-5678</a></p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="text-2xl text-amber-400 flex-shrink-0">✉️</div>
+                            <div>
+                                <p class="font-semibold mb-1">Email</p>
+                                <p class="text-gray-300"><a href="mailto:hello@savoria.in" class="hover:text-amber-400 transition">hello@savoria.in</a></p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="text-2xl text-amber-400 flex-shrink-0">⏰</div>
+                            <div>
+                                <p class="font-semibold mb-1">Hours</p>
+                                <p class="text-gray-300">Monday - Sunday<br>12:00 PM - 11:00 PM<br>(Last seating at 10:30 PM)</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-8 pt-8 border-t border-slate-600">
+                        <h4 class="font-semibold mb-4">Follow Us</h4>
+                        <div class="flex gap-4">
+                            <a href="#" class="w-12 h-12 bg-amber-500 rounded-full flex items-center justify-center hover:bg-amber-400 transition transform hover:scale-110" title="Instagram">
+                                <i class="fab fa-instagram text-black text-lg"></i>
+                            </a>
+                            <a href="#" class="w-12 h-12 bg-amber-500 rounded-full flex items-center justify-center hover:bg-amber-400 transition transform hover:scale-110" title="Facebook">
+                                <i class="fab fa-facebook text-black text-lg"></i>
+                            </a>
+                            <a href="#" class="w-12 h-12 bg-amber-500 rounded-full flex items-center justify-center hover:bg-amber-400 transition transform hover:scale-110" title="Twitter">
+                                <i class="fab fa-twitter text-black text-lg"></i>
+                            </a>
+                            <a href="#" class="w-12 h-12 bg-amber-500 rounded-full flex items-center justify-center hover:bg-amber-400 transition transform hover:scale-110" title="YouTube">
+                                <i class="fab fa-youtube text-black text-lg"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="rounded-3xl overflow-hidden shadow-2xl h-96 md:h-auto">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3886.8226316264516!2d80.27953!3d13.049!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a526f5e5e5e5e5d%3A0x5e5e5e5e5e5e5e5e!2s123%20Marina%20Beach%20Rd!5e0!3m2!1sen!2sin!4v1234567890123" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 px-4 md:px-6 bg-gradient-to-b from-slate-800/50 to-slate-900">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-12">💬 Get In Touch</h2>
+            <div class="grid md:grid-cols-3 gap-8 mb-12">
+                <div class="bg-gradient-to-br from-amber-900/40 to-orange-900/40 p-8 rounded-2xl border border-amber-500/30">
+                    <div class="text-4xl mb-4">🚗</div>
+                    <h3 class="text-xl font-bold mb-3">Free Parking</h3>
+                    <p class="text-gray-300 text-sm">Complimentary valet parking for all our guests. Secure, well-lit parking area available.</p>
+                </div>
+                <div class="bg-gradient-to-br from-amber-900/40 to-orange-900/40 p-8 rounded-2xl border border-amber-500/30">
+                    <div class="text-4xl mb-4">🍽️</div>
+                    <h3 class="text-xl font-bold mb-3">Private Events</h3>
+                    <p class="text-gray-300 text-sm">Host your corporate events, weddings & parties in our private dining hall. Customized menus available.</p>
+                </div>
+                <div class="bg-gradient-to-br from-amber-900/40 to-orange-900/40 p-8 rounded-2xl border border-amber-500/30">
+                    <div class="text-4xl mb-4">🏆</div>
+                    <h3 class="text-xl font-bold mb-3">Awards & Recognition</h3>
+                    <p class="text-gray-300 text-sm">Best Indian Restaurant 2023 • Chef of the Year • Top Rated on TripAdvisor</p>
+                </div>
+            </div>
+
+            <div class="bg-slate-800/80 backdrop-blur-md rounded-3xl p-8 md:p-12 border border-slate-700/50">
+                <h3 class="text-3xl font-bold mb-8 text-center">📧 Send us a Message</h3>
+                <form id="contactForm" class="max-w-3xl mx-auto space-y-4">
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <input type="text" placeholder="Your Name" class="p-3 bg-slate-700/50 border border-slate-600 rounded-xl focus:border-amber-400 focus:outline-none focus:ring-2 focus:ring-amber-400/30 transition" required>
+                        <input type="email" placeholder="Your Email" class="p-3 bg-slate-700/50 border border-slate-600 rounded-xl focus:border-amber-400 focus:outline-none focus:ring-2 focus:ring-amber-400/30 transition" required>
+                    </div>
+                    <input type="text" placeholder="Subject" class="w-full p-3 bg-slate-700/50 border border-slate-600 rounded-xl focus:border-amber-400 focus:outline-none focus:ring-2 focus:ring-amber-400/30 transition" required>
+                    <textarea placeholder="Your Message (Tell us what you think, ask questions, or request special accommodations)" class="w-full p-3 bg-slate-700/50 border border-slate-600 rounded-xl focus:border-amber-400 focus:outline-none focus:ring-2 focus:ring-amber-400/30 transition h-32 resize-none"></textarea>
+                    <button type="submit" class="w-full bg-gradient-to-r from-amber-500 to-orange-500 px-8 py-4 rounded-xl font-bold hover:from-amber-400 hover:to-orange-400 transition transform hover:scale-105">Send Message</button>
+                </form>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="mt-12 grid md:grid-cols-4 gap-6">
+                <div>
+                    <h4 class="font-bold mb-4 text-amber-400">Quick Links</h4>
+                    <ul class="space-y-2 text-sm text-gray-300">
+                        <li><a href="#menu" class="hover:text-amber-400 transition">Menu</a></li>
+                        <li><a href="#booking" class="hover:text-amber-400 transition">Book Table</a></li>
+                        <li><a href="#about" class="hover:text-amber-400 transition">About Us</a></li>
+                        <li><a href="#" class="hover:text-amber-400 transition">Careers</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4 text-amber-400">Dining Options</h4>
+                    <ul class="space-y-2 text-sm text-gray-300">
+                        <li><a href="#" class="hover:text-amber-400 transition">Dine In</a></li>
+                        <li><a href="#" class="hover:text-amber-400 transition">Home Delivery</a></li>
+                        <li><a href="#" class="hover:text-amber-400 transition">Takeaway</a></li>
+                        <li><a href="#" class="hover:text-amber-400 transition">Catering</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4 text-amber-400">Information</h4>
+                    <ul class="space-y-2 text-sm text-gray-300">
+                        <li><a href="#" class="hover:text-amber-400 transition">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-amber-400 transition">Terms & Conditions</a></li>
+                        <li><a href="#" class="hover:text-amber-400 transition">FAQs</a></li>
+                        <li><a href="#" class="hover:text-amber-400 transition">Loyalty Program</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4 text-amber-400">Newsletter</h4>
+                    <p class="text-sm text-gray-300 mb-3">Subscribe for exclusive offers & new menu updates</p>
+                    <div class="flex gap-2">
+                        <input type="email" placeholder="Your email" class="flex-grow px-3 py-2 bg-slate-700/50 border border-slate-600 rounded-lg text-sm focus:border-amber-400 focus:outline-none transition">
+                        <button class="bg-amber-500 px-4 py-2 rounded-lg hover:bg-amber-400 transition text-sm font-medium">Sign Up</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black/95 border-t border-amber-500/20 py-16 px-4 md:px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <h4 class="text-xl font-bold text-amber-400 mb-4">Savoria</h4>
+                    <p class="text-sm text-gray-400">Premium Indian Fusion Restaurant in Chennai. Bringing authentic flavors with modern innovation.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Operating Hours</h4>
+                    <p class="text-sm text-gray-400">Mon - Sun<br>12:00 PM - 11:00 PM<br>Last Seating: 10:30 PM</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Contact</h4>
+                    <p class="text-sm text-gray-400"><a href="tel:+914412345678" class="hover:text-amber-400 transition">+91-44-1234-5678</a><br><a href="mailto:hello@savoria.in" class="hover:text-amber-400 transition">hello@savoria.in</a></p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Payment Methods</h4>
+                    <p class="text-sm text-gray-400">💳 Credit/Debit Card<br>📱 UPI & Wallets<br>💵 Cash<br>🏦 Bank Transfer</p>
+                </div>
+            </div>
+            <div class="border-t border-slate-700 pt-8">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <p class="text-sm text-gray-400 mb-4 md:mb-0">&copy; 2026 Savoria. All rights reserved. | Chennai's Premier Indian Fusion Restaurant</p>
+                    <p class="text-xs text-gray-500">Designed for exceptional dining experiences | Powered by passion for food</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('active');
+        }
+
+        // Share menu item
+        function shareMenuItem(itemName) {
+            const text = `Check out this delicious ${itemName} at Savoria - Premium Indian Restaurant in Chennai! 🍜✨`;
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Savoria Restaurant',
+                    text: text,
+                    url: window.location.href
+                }).catch(err => console.log('Share failed:', err));
+            } else {
+                // Fallback for copy to clipboard
+                navigator.clipboard.writeText(text).then(() => {
+                    alert('Copied to clipboard: ' + text);
+                });
+            }
+        }
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', e => {
+                e.preventDefault();
+                const target = document.querySelector(anchor.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    // Close mobile menu if open
+                    document.getElementById('mobileMenu').classList.remove('active');
+                }
+            });
+        });
+
+        // Menu tabs with category filtering functionality
+        document.querySelectorAll('.category-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                // Update active tab
+                document.querySelectorAll('.category-btn').forEach(b => {
+                    b.classList.remove('active-tab', 'bg-amber-500');
+                    b.classList.add('text-gray-300', 'hover:text-amber-400');
+                });
+                btn.classList.add('active-tab', 'bg-amber-500');
+                btn.classList.remove('text-gray-300', 'hover:text-amber-400');
+                
+                // Filter menu items
+                const category = btn.getAttribute('data-category');
+                document.querySelectorAll('.menu-item').forEach(item => {
+                    if (item.classList.contains(category)) {
+                        item.classList.remove('hidden');
+                        item.style.animation = 'fadeIn 0.3s ease-in';
+                    } else {
+                        item.classList.add('hidden');
+                    }
+                });
+                
+                // Add smooth transition animation
+                btn.style.transform = 'scale(1.05)';
+                setTimeout(() => btn.style.transform = 'scale(1)', 200);
+            });
+        });
+        
+        // Add fadeIn animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeIn {
+                from { opacity: 0; }
+                to { opacity: 1; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Flip cards with enhanced interaction
+        document.querySelectorAll('.flip-card').forEach(card => {
+            card.addEventListener('click', () => {
+                card.classList.toggle('flipped');
+                card.style.transform = 'scale(1.02)';
+                setTimeout(() => card.style.transform = 'scale(1)', 200);
+            });
+        });
+
+        // Date picker with flatpickr
+        if (document.getElementById('datetime')) {
+            flatpickr("#datetime", {
+                enableTime: true,
+                dateFormat: "d M, Y - H:i",
+                minDate: "today",
+                disableMobile: false,
+                time_24hr: false
+            });
+        }
+
+        // Booking form submission
+        document.getElementById('bookingForm').addEventListener('submit', e => {
+            e.preventDefault();
+            // Simulate booking submission
+            alert('✓ Table reserved successfully!\n\nConfirmation details have been sent to your email.\n\nWe look forward to welcoming you at Savoria!');
+            document.getElementById('bookingForm').reset();
+        });
+
+        // Contact form submission
+        if (document.getElementById('contactForm')) {
+            document.getElementById('contactForm').addEventListener('submit', e => {
+                e.preventDefault();
+                alert('Thank you for your message! We\'ll get back to you soon.');
+                document.getElementById('contactForm').reset();
+            });
+        }
+
+        // Parallax effect on scroll
+        window.addEventListener('scroll', () => {
+            document.querySelectorAll('.parallax').forEach(el => {
+                let scrolled = window.pageYOffset;
+                el.style.backgroundPosition = 'center ' + (scrolled * 0.5) + 'px';
+            });
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('slide-in');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.flip-card, .tab-btn').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Add scroll-based navbar styling
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                navbar.style.borderBottomColor = 'rgba(251, 191, 36, 0.3)';
+            } else {
+                navbar.style.borderBottomColor = 'rgba(251, 191, 36, 0.1)';
+            }
+        });
+
+        // Newsletter subscription
+        document.querySelectorAll('form').forEach(form => {
+            if (form.querySelector('input[type="email"]')) {
+                form.addEventListener('submit', e => {
+                    if (e.target.querySelector('button').textContent.includes('Sign')) {
+                        e.preventDefault();
+                        alert('Thank you for subscribing! Check your email for exclusive offers.');
+                        form.reset();
+                    }
+                });
+            }
+        });
+
+        // Initialize Particles.js for ambient effects
+        if (typeof particlesJS !== 'undefined') {
+            try {
+                particlesJS('body', {
+                    particles: {
+                        number: { value: 30 },
+                        color: { value: '#fbbf24' },
+                        shape: { type: 'circle' },
+                        opacity: { value: 0.05 },
+                        size: { value: 2 },
+                        move: {
+                            enable: true,
+                            speed: 0.5
+                        }
+                    },
+                    interactivity: {
+                        events: {
+                            onhover: { enable: true, mode: 'repulse' }
+                        }
+                    }
+                });
+            } catch (e) {
+                console.log('Particles.js not fully loaded');
+            }
+        }
+    </script>
+</body>
+</html>
